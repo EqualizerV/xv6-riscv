@@ -12,3 +12,10 @@
 #define FSSIZE      2000              // size of file system in blocks
 #define MAXPATH     128               // maximum file path name
 #define USERSTACK   1                 // user stack pages
+#define RR_QUANTUM         5   // Round Robin time quantum (ticks)
+#define AGING_TICKS        800 // Ticks waiting before priority boost
+#define QUEUE_RR           1   // Level 1: Round Robin
+#define QUEUE_SJF          2   // Level 2: Approximate SJF
+#define QUEUE_FCFS         3   // Level 3: FCFS
+#define DEFAULT_BURST_TIME 2   // Default SJF burst time
+#define DEFAULT_CONFIDENCE 50  // Default SJF confidence (0..100)

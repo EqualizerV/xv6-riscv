@@ -6,6 +6,7 @@ struct stat;
 
 // system calls
 int fork(void);
+int setburst(int pid, int burst_time, int confidence);
 int exit(int) __attribute__((noreturn));
 int wait(int *);
 int pipe(int *);

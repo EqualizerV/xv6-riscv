@@ -22,6 +22,7 @@ sub entry {
 }
 	
 entry("fork");
+entry("setburst");
 entry("exit");
 entry("wait");
 entry("pipe");

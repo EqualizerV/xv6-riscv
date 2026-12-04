@@ -128,7 +128,22 @@ kexec(char *path, char **argv)
     if (*s == '/')
       last = s + 1;
   safestrcpy(p->name, last, sizeof(p->name));
+// Save program name for debugging.
+  for (last = s = path; *s; s++)
+    if (*s == '/')
+      last = s + 1;
+  safestrcpy(p->name, last, sizeof(p->name));
 
+  if (strncmp(p->name, "init", sizeof(p->name)) == 0 ||
+      strncmp(p->name, "sh", sizeof(p->name)) == 0) {
+    acquire(&p->lock);
+    p->queue = QUEUE_RR;
+    p->queue_enter_time = __atomic_load_n(&ticks, __ATOMIC_RELAXED);
+    p->wait_ticks = 0;
+    p->ticks_used = 0;
+    release(&p->lock);
+  }
+  
   // Commit to the user image.
   oldpagetable = p->pagetable;
   p->pagetable = pagetable;

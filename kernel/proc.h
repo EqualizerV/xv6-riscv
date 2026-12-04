@@ -81,7 +81,14 @@ enum procstate { UNUSED, USED, SLEEPING, RUNNABLE, RUNNING, ZOMBIE };
 // Per-process state
 struct proc {
   struct spinlock lock;
-
+  
+  // p->lock must be held when using these:            // Process ID
+  int queue;             // MLFQ queue level (1=RR, 2=SJF, 3=FCFS)
+  uint queue_enter_time; // Tick when process last entered its queue
+  uint wait_ticks;       // Ticks spent waiting in RUNNABLE state
+  int burst_time;        // Estimated burst time for SJF
+  int confidence;        // Confidence level (0..100) for SJF
+  int ticks_used;        // Ticks used in current quantum
   // p->lock must be held when using these:
   enum procstate state; // Process state
   void *chan;           // If non-zero, sleeping on chan

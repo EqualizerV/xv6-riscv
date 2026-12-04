@@ -145,3 +145,15 @@ sys_getprocs(void)
 
   return count;
 }
+
+uint64
+sys_setburst(void)
+{
+  int pid, burst_time, confidence;
+
+  argint(0, &pid);
+  argint(1, &burst_time);
+  argint(2, &confidence);
+
+  return setburst(pid, burst_time, confidence);
+}

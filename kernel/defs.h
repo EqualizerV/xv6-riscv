@@ -80,6 +80,12 @@ void            panic(char*) __attribute__((noreturn));
 void            printkinit(void);
 
 // proc.c
+int             collectprocs(struct pinfo *, int);
+int             setburst(int, int, int);
+#ifdef SCHED_MLFQ
+void            mlfq_tick(void);
+int             mlfq_should_yield(void);
+#endif
 int             cpuid(void);
 void            kexit(int);
 int             kfork(void);
