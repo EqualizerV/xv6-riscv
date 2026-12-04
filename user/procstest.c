@@ -42,11 +42,8 @@ main(void)
   printf("\nProcesses returned: %d\n", count);
 
   for (int index = 0; index < count; index++) {
-    printf("pid=%d ppid=%d state=%d name=%s\n",
-           entries[index].pid,
-           entries[index].ppid,
-           entries[index].state,
-           entries[index].name);
+    printf("pid=%d ppid=%d state=%d name=%s\n", entries[index].pid,
+           entries[index].ppid, entries[index].state, entries[index].name);
 
     for (int child = 0; child < 2; child++) {
       if (entries[index].pid == children[child] &&

@@ -81,7 +81,7 @@ enum procstate { UNUSED, USED, SLEEPING, RUNNABLE, RUNNING, ZOMBIE };
 // Per-process state
 struct proc {
   struct spinlock lock;
-  
+
   // p->lock must be held when using these:            // Process ID
   int queue;             // MLFQ queue level (1=RR, 2=SJF, 3=FCFS)
   uint queue_enter_time; // Tick when process last entered its queue

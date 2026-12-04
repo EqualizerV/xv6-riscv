@@ -128,7 +128,7 @@ kexec(char *path, char **argv)
     if (*s == '/')
       last = s + 1;
   safestrcpy(p->name, last, sizeof(p->name));
-// Save program name for debugging.
+  // Save program name for debugging.
   for (last = s = path; *s; s++)
     if (*s == '/')
       last = s + 1;
@@ -143,7 +143,7 @@ kexec(char *path, char **argv)
     p->ticks_used = 0;
     release(&p->lock);
   }
-  
+
   // Commit to the user image.
   oldpagetable = p->pagetable;
   p->pagetable = pagetable;

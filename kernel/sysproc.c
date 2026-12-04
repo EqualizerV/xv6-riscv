@@ -134,9 +134,9 @@ sys_getprocs(void)
     return -1;
 
   count = collectprocs(entries, max);
-  
-  if (copyout(myproc()->pagetable, myproc()->sz, buf,
-            (char *)entries, count * sizeof(struct pinfo)) < 0) {
+
+  if (copyout(myproc()->pagetable, myproc()->sz, buf, (char *)entries,
+              count * sizeof(struct pinfo)) < 0) {
     kfree(entries);
     return -1;
   }

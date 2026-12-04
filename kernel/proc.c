@@ -617,9 +617,9 @@ scheduler(void)
       for (int i = 1; i < ncands; i++) {
         struct sjf_cand key = cands[i];
         int j = i - 1;
-        while (j >= 0 && (cands[j].burst > key.burst ||
-                          (cands[j].burst == key.burst &&
-                           cands[j].pid > key.pid))) {
+        while (j >= 0 &&
+               (cands[j].burst > key.burst ||
+                (cands[j].burst == key.burst && cands[j].pid > key.pid))) {
           cands[j + 1] = cands[j];
           j--;
         }
@@ -848,7 +848,7 @@ wakeup(void *chan)
 
       // If this waiting process has gotten so far as to actually
       // go to sleep, also set it back to RUNNING.
-i   f (p->state == SLEEPING) {
+      if (p->state == SLEEPING) {
         p->state = RUNNABLE;
         p->queue_enter_time = __atomic_load_n(&ticks, __ATOMIC_RELAXED);
         p->wait_ticks = 0;
@@ -873,7 +873,7 @@ kkill(int pid)
     acquire(&p->lock);
     if (p->pid == pid) {
       p->killed = 1;
-i   if (p->state == SLEEPING) {
+      if (p->state == SLEEPING) {
         p->state = RUNNABLE;
         p->queue_enter_time = __atomic_load_n(&ticks, __ATOMIC_RELAXED);
         p->wait_ticks = 0;
